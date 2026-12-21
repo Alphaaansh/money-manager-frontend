@@ -8,11 +8,37 @@ import Filter from "./pages/Filter";
 import Login from "./pages/Login";
 import SignUp from "./pages/Signup";
 import Landing from "./pages/Landing";
+import axiosConfig from "./util/axiosConfig.jsx";
+import {useEffect, useState} from "react";
 
 
 const ProtectedRoute = ({ children }) => {
-    const isAuthenticated = !!localStorage.getItem("token");
-    return isAuthenticated ? children : <Navigate to="/login" replace />;
+    const token = localStorage.getItem("token");
+    const [status, setStatus] = useState("checking");
+
+    useEffect(() => {
+        if (!token) return;
+
+        axiosConfig
+            .get("/profile")
+            .then(() => {
+                setStatus("authorized");
+            })
+            .catch(() => {
+                localStorage.removeItem("token");
+                setStatus("unauthorized");
+            });
+    }, [token]);
+
+    if (!token) {
+        return <Navigate to="/login" replace />;
+    }
+
+    if (status === "checking") {
+        return null;
+    }
+
+    return status === "authorized" ? children : <Navigate to="/login" replace />;
 };
 
 const App = () => {
