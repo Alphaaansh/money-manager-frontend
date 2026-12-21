@@ -46,7 +46,8 @@ axiosConfig.interceptors.response.use(
     },
     (error) => {
         if (error.response) {
-            if (error.response.status === 401) {
+            if (error.response.status === 401 || error.response.status === 403) {
+                localStorage.removeItem("token");
                 window.location.href = "/login";
             } else if (error.response.status === 500) {
                 console.error("Server error, please try again later.");
