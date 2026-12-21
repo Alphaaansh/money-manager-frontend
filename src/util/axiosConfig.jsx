@@ -26,7 +26,7 @@ axiosConfig.interceptors.request.use(
         });
 
         if (!shouldSkipToken) {
-            const accessToken = localStorage.getItem("token");
+            const accessToken = sessionStorage.getItem("token");
             if (accessToken) {
                 config.headers.Authorization = `Bearer ${accessToken}`;
             }
@@ -47,7 +47,7 @@ axiosConfig.interceptors.response.use(
     (error) => {
         if (error.response) {
             if (error.response.status === 401 || error.response.status === 403) {
-                localStorage.removeItem("token");
+                sessionStorage.removeItem("token");
                 window.location.href = "/login";
             } else if (error.response.status === 500) {
                 console.error("Server error, please try again later.");

@@ -45,7 +45,7 @@ const Login = () => {
             })
             const {token,user}=response.data;
             if (token){
-                localStorage.setItem("token",token);
+                sessionStorage.setItem("token",token);
                 setUser(user);
                 navigate("/dashboard");
             }

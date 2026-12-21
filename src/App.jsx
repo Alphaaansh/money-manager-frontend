@@ -13,7 +13,7 @@ import {useEffect, useState} from "react";
 
 
 const ProtectedRoute = ({ children }) => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     const [status, setStatus] = useState("checking");
 
     useEffect(() => {
@@ -25,7 +25,7 @@ const ProtectedRoute = ({ children }) => {
                 setStatus("authorized");
             })
             .catch(() => {
-                localStorage.removeItem("token");
+                sessionStorage.removeItem("token");
                 setStatus("unauthorized");
             });
     }, [token]);
@@ -62,7 +62,7 @@ const App = () => {
 };
 
 const Root = () => {
-    const isAuthenticated = !!localStorage.getItem("token");
+    const isAuthenticated = !!sessionStorage.getItem("token");
     return isAuthenticated ? <Navigate to="/dashboard" /> : <Landing />;
 };
 
