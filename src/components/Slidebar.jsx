@@ -16,7 +16,7 @@ const Slidebar=({activeMenu})=>{
                     <User className="w-20 h-20 text-xl"/>
                 )}
 
-                <h5 className="text-gray-950 font-medium leading-6">{user.fullName ||" "}</h5>
+                <h5 className="text-gray-950 font-medium leading-6">{user?.fullName ||" "}</h5>
             </div>
             {SIDE_BAR_DATA.map((item,index)=>(
                 <button
