@@ -27,19 +27,19 @@ const Signup = () => {
         setIsLoading(true);
 
         if (!fullName.trim()){
-            setError("Please enter your fullname");
+            setError("Please enter your FullName");
             setIsLoading(false);
             return;
         }
 
         if (!validateEmail(email)){
-            setError("Please enter valid email");
+            setError("Please enter valid Email");
             setIsLoading(false);
             return;
         }
 
         if (!password.trim()){
-            setError("Please enter your password");
+            setError("Please enter your Password");
             setIsLoading(false);
             return;
         }
@@ -60,7 +60,7 @@ const Signup = () => {
                 profileImageUrl
             })
             if (response.status===200||response.status===201){
-                toast.success("Profile created successfully. ");
+                toast.success("Profile Created Successfully. ");
                 setShowVerifyModal(true);
             }
         } catch (err){
@@ -98,7 +98,7 @@ const Signup = () => {
                                 value={fullName}
                                 onChange={(e)=> setFullName(e.target.value)}
                                 label="fullName"
-                                placeholder="Ansh jha"
+                                placeholder="Ansh Jha"
                                 type="text"
                             />
                             <Input
