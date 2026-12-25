@@ -59,7 +59,7 @@ const Signup = () => {
                 password,
                 profileImageUrl
             })
-            if (response.status===201){
+            if (response.status===200||response.status===201){
                 toast.success("Profile created successfully. ");
                 setShowVerifyModal(true);
             }
