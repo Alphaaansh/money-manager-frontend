@@ -14,31 +14,41 @@ import {useEffect, useState} from "react";
 
 const ProtectedRoute = ({ children }) => {
     const token = sessionStorage.getItem("token");
-    const [status, setStatus] = useState("checking");
+    const [status, setStatus] = useState(token ? "checking" : "unauthorized");
 
     useEffect(() => {
-        if (!token) return;
+        if (!token) {
+            return;
+        }
 
         axiosConfig
-            .get("/profile")
+            .get("/profile", { timeout: 5000 })
             .then(() => {
                 setStatus("authorized");
             })
-            .catch(() => {
+            .catch((err) => {
+                console.error("Profile check failed:", err.response?.status, err.message);
                 sessionStorage.removeItem("token");
                 setStatus("unauthorized");
             });
     }, [token]);
 
-    if (!token) {
+    if (!token || status === "unauthorized") {
         return <Navigate to="/login" replace />;
     }
 
     if (status === "checking") {
-        return null;
+        return (
+            <div className="h-screen w-full flex items-center justify-center bg-gray-50">
+                <div className="text-center">
+                    <div className="w-8 h-8 border-4 border-purple-700 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                    <p className="text-sm text-gray-600">Verifying session...</p>
+                </div>
+            </div>
+        );
     }
 
-    return status === "authorized" ? children : <Navigate to="/login" replace />;
+    return children;
 };
 
 const App = () => {
