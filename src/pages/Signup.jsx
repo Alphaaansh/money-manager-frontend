@@ -6,7 +6,7 @@ import {validateEmail} from "../util/validation.js";
 import axiosConfig from "../util/axiosConfig.jsx";
 import {API_ENDPOINTS} from "../util/apiEndpoints.js";
 import toast from "react-hot-toast";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle ,MailCheck} from "lucide-react";
 import ProfilePhotoSelector from "../components/ProfilePhotoSelector.jsx";
 import uploadProfileImage from "../util/uploadProfileImage.js";
 
@@ -17,6 +17,7 @@ const Signup = () => {
     const [error,setError]=useState(null);
     const [isLoading,setIsLoading]=useState(false);
     const [profilePhoto,setProfilePhoto]=useState(null);
+    const [showVerifyModal, setShowVerifyModal] = useState(false);
 
     const navigate=useNavigate();
 
@@ -60,7 +61,7 @@ const Signup = () => {
             })
             if (response.status===201){
                 toast.success("Profile created successfully. ");
-                navigate("/login");
+                setShowVerifyModal(true);
             }
         } catch (err){
             console.error('Something went wrong',err);
@@ -81,10 +82,10 @@ const Signup = () => {
             <div className="relative z-10 w-full max-w-lg px-6">
 
                 <div className="bg-white bg-opacity-95 backdrop-blur-sm rounded-lg shadow-2xl p-8 max-h-[90vh] overflow-y-auto" >
-                    <h3 className="text-2xl font-semibold text-black text-centre mb-2">
+                    <h3 className="text-2xl font-semibold text-black text-center mb-2">
                         Create An Account
                     </h3>
-                    <p className="text-sm text-slate-700 text-centre mb-8">
+                    <p className="text-sm text-slate-700 text-center mb-8">
                         Start tracking your spending by joining with us.
                     </p>
 
@@ -135,13 +136,41 @@ const Signup = () => {
                             )
                             }
                         </button>
-                        <p className="text-sm text-slate-800 text center mt-6">
+                        <p className="text-sm text-slate-800 text-center mt-6">
                             Already have an account?
                             <Link to="/login" className="font-medium text-primary underline hover:text-primary-dark transition-colors">Login</Link>
                         </p>
                     </form>
                 </div>
             </div>
+
+            {showVerifyModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                    <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 text-center">
+                        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-purple-700">
+                            <MailCheck className="w-6 h-6" />
+                        </div>
+                        <h2 className="text-xl font-semibold text-gray-800 mb-2">
+                            Verify Your Email
+                        </h2>
+                        <p className="text-gray-600 text-sm mb-6">
+                            We&apos;ve sent a verification link to{" "}
+                            <span className="font-medium text-gray-800">{email}</span>.
+                            Please click the link in your inbox (or check your spam folder)
+                            to activate your account before logging in.
+                        </p>
+                        <button
+                            onClick={() => {
+                                setShowVerifyModal(false);
+                                navigate("/login");
+                            }}
+                            className="btn-primary w-full py-2.5 rounded-lg font-medium"
+                        >
+                            Go to Login
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
